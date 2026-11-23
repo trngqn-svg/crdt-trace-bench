@@ -1,0 +1,24 @@
+{
+  "name": "crdt-trace-bench",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Replay the automerge-paper editing trace in Yjs (baseline), Automerge and Loro: apply time, encoded size, memory, offline-merge time.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "measure": "node bench/run.js",
+    "test": "node --test test/*.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/trngqn-svg/crdt-trace-bench.git"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@automerge/automerge": "3.5.0",
+    "loro-crdt": "1.18.0",
+    "yjs": "13.6.33"
+  }
+}
