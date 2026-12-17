@@ -20,3 +20,13 @@ Wrong and caught: the assistant's first test script (`node --test test/`) failed
 Changed: TODO(team)
 Rejected: TODO(team)
 By hand: TODO(team)
+
+## 2026-12-17 — Automerge and Loro adapters, adapter tests (member 2: Trần Trọng Quân)
+Tool: Claude Code.
+Asked for: `bench/adapters/automerge.js`, `bench/adapters/loro.js` and `test/adapters.test.js` per `docs/tasks/member-2-adapters.md`.
+Kept: both adapters (one `A.change` / one `doc.commit()` per patch) and the tests (2,000 patches × 3 libraries: text vs a plain string, snapshot reload, fork id differs, merge converges with both sides' edits).
+Checked: every API call against the installed `.d.ts` (`@automerge/automerge/dist/implementation.d.ts`, `loro-crdt/nodejs/loro_wasm.d.ts`), not from memory. `A.clone` documents that it generates a new actor id; `LoroDoc.fork` documents a different PeerID; the tests assert both. `npm test` 12/12 pass; `npm run measure -- --runs 1` and `--runs 2` finished all three libraries with no FAILED, exit code 0 (trial results deleted).
+Wrong and caught: none in this session (no API in the generated code was missing from the installed `.d.ts`).
+Changed: nothing; kept as generated after review.
+Rejected: nothing.
+By hand: reviewed both adapters and the tests and approved them (Trần Trọng Quân).

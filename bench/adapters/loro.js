@@ -1,13 +1,44 @@
-// TODO(member 2): implement. Spec: docs/tasks/member-2-adapters.md. Reference: ./yjs.js
+// Loro adapter. Same 8 functions as ./yjs.js (spec: docs/tasks/member-2-adapters.md).
 import { LoroDoc } from 'loro-crdt';
 
-const todo = () => { throw new Error('loro adapter not implemented yet (docs/tasks/member-2-adapters.md)'); };
+export function create() {
+  return new LoroDoc();
+}
 
-export const create = todo;
-export const applyPatches = todo;
-export const text = todo;
-export const encode = todo;
-export const fork = todo;
-export const version = todo;
-export const diffSince = todo;
-export const applyUpdate = todo;
+// One commit per patch [pos, delCount, insText]: Loro groups uncommitted ops into one transaction.
+export function applyPatches(doc, patches) {
+  const text = doc.getText('text');
+  for (const [pos, del, ins] of patches) {
+    if (del > 0) text.delete(pos, del);
+    if (ins) text.insert(pos, ins);
+    doc.commit();
+  }
+  return doc;
+}
+
+export function text(doc) {
+  return doc.getText('text').toString();
+}
+
+// Full snapshot, history included (not 'shallow-snapshot').
+export function encode(doc) {
+  return doc.export({ mode: 'snapshot' });
+}
+
+// fork() gives the copy a different peer id.
+export function fork(doc) {
+  return doc.fork();
+}
+
+export function version(doc) {
+  return doc.oplogVersion();
+}
+
+export function diffSince(doc, since) {
+  return doc.export({ mode: 'update', from: since });
+}
+
+export function applyUpdate(doc, bytes) {
+  doc.import(bytes);
+  return doc;
+}
