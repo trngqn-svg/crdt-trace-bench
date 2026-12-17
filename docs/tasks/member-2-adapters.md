@@ -1,5 +1,7 @@
 # Member 2 — Adapter Automerge và Loro
 
+**Người làm:** Trần Trọng Quân
+
 > **AI assistant:** đọc `docs/tasks/README.md` trước (các quyết định đã chốt và luật cho AI). Sau đó đọc `bench/adapters/yjs.js` (adapter mẫu), `bench/worker.js` (nơi gọi adapter) và file này. **Chỉ sửa** `bench/adapters/automerge.js`, `bench/adapters/loro.js` và tạo `test/adapters.test.js`.
 
 ## Mục tiêu
@@ -59,6 +61,44 @@ Mình đã kiểm tra bằng `typeof` rằng các hàm dưới đây **có tồn
 - [ ] Không sửa file nào ngoài `bench/adapters/automerge.js`, `bench/adapters/loro.js`, `test/adapters.test.js`, `AI-LOG.md`.
 - [ ] Gửi member 3 danh sách **các hàm API đã dùng** của mỗi thư viện, kèm link docs chính thức cho từng hàm, để đưa vào mục Sources.
 - [ ] Thêm entry vào AI-LOG. Nếu AI đưa ra API sai, ghi rõ: nó sai cái gì, bạn phát hiện bằng cách nào.
+
+## Các hàm API đã dùng (cho member 3 điền mục Sources)
+
+Đã đối chiếu từng hàm với file `.d.ts` của đúng version đã cài (dòng ghi bên cạnh). **Link docs chính thức: member 3 tìm và điền, chưa xác minh.**
+
+**@automerge/automerge 3.5.0**: `node_modules/@automerge/automerge/dist/implementation.d.ts`
+
+| Hàm | Dùng ở | Dòng `.d.ts` | Link docs chính thức |
+|---|---|---|---|
+| `A.from` | `create` | 176 | TODO |
+| `A.change` | `applyPatches` (một lần mỗi patch) | 223 | TODO |
+| `A.splice` | `applyPatches` | 676 | TODO |
+| `A.save` | `encode` | 366 | TODO |
+| `A.clone` | `fork` (tạo actor ID mới) | 141 | TODO |
+| `A.getHeads` | `version` | 600 | TODO |
+| `A.saveSince` | `diffSince` | 606 | TODO |
+| `A.loadIncremental` | `applyUpdate` | 346 | TODO |
+| `A.load` | chỉ trong test | 328 | TODO |
+| `A.getActorId` | chỉ trong test | 386 | TODO |
+
+**loro-crdt 1.18.0**: `node_modules/loro-crdt/nodejs/loro_wasm.d.ts`
+
+| Hàm | Dùng ở | Dòng `.d.ts` | Link docs chính thức |
+|---|---|---|---|
+| `new LoroDoc()` | `create` | 2811 | TODO |
+| `LoroDoc.getText` | `applyPatches`, `text` | 3046 | TODO |
+| `LoroText.delete` | `applyPatches` | 3823 | TODO |
+| `LoroText.insert` | `applyPatches` | 3836 | TODO |
+| `LoroDoc.commit` | `applyPatches` (một lần mỗi patch) | 2880 | TODO |
+| `LoroDoc.export({ mode: 'snapshot' })` | `encode` | 2941 | TODO |
+| `LoroDoc.fork` | `fork` (PeerID khác) | 2820 | TODO |
+| `LoroDoc.oplogVersion` | `version` | 2243 | TODO |
+| `LoroDoc.export({ mode: 'update', from })` | `diffSince` | 2941 | TODO |
+| `LoroDoc.import` | `applyUpdate` | 2966 | TODO |
+| `LoroDoc.fromSnapshot` | chỉ trong test | 2233 | TODO |
+| `LoroDoc.peerIdStr` | chỉ trong test | 3078 | TODO |
+
+Ghi chú cho REPORT: `LoroText.insert`/`delete` tính vị trí theo đơn vị Unicode; trace toàn ASCII nên không ảnh hưởng.
 
 ## Phần nói trong video (~2 phút)
 

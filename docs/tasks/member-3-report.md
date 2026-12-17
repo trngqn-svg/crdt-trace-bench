@@ -18,7 +18,7 @@ Lấy điểm tiêu chí 1 (15), 3 (20), 4 (15), 5 (10), và gom tiêu chí 6 (1
 | License của 3 thư viện | npm ghi MIT cho cả 3 |
 | Node.js 22: đang ở giai đoạn LTS nào (Active hay Maintenance) | xem nodejs.org/en/about/previous-releases |
 | Trace: nguồn gốc và license CC BY 4.0 | đã có trong `traces/README.md`, cần kiểm tra lại link |
-| Mỗi hàm API dùng trong adapter | member 2 gửi danh sách, mình tìm link docs chính thức cho từng hàm |
+| Mỗi hàm API dùng trong adapter | **Đã có danh sách** (member 2, 2026-12-17): xem mục "Các hàm API đã dùng" trong `docs/tasks/member-2-adapters.md`. Mình tìm link docs chính thức cho từng hàm và điền vào cột còn TODO. |
 | Các khẳng định về thiết kế dùng để giải thích kết quả (ví dụ: "Yjs viết bằng JS thuần", "Automerge/Loro lõi Rust biên dịch sang WASM", "Yjs mặc định gc xóa nội dung đã bị xóa", "Automerge giữ toàn bộ lịch sử") | Mỗi câu cần một nguồn chính thức. **Không tìm được nguồn thì không đưa vào REPORT.** |
 
 Mẹo: nếu AI đưa ra một version hay ngày nào khác với trang chính thức, đó là **entry "AI sai" lý tưởng** cho AI-LOG.
