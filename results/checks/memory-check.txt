@@ -1,0 +1,11 @@
+node v24.9.0, win32 10.0.26300 x64
+Growth in MiB of each process.memoryUsage() field:
+┌──────────────────────────────────────────┬───────┬──────────┬──────────┬──────────────┐
+│ (index)                                  │ rss   │ heapUsed │ external │ arrayBuffers │
+├──────────────────────────────────────────┼───────┼──────────┼──────────┼──────────────┤
+│ nothing (noise)                          │ 0.1   │ 0        │ 0        │ 0            │
+│ WASM memory, 100 MiB, reserved only      │ 0.1   │ 0        │ 100      │ 0            │
+│ WASM memory, 100 MiB, every page written │ 103   │ 0        │ 100      │ 0            │
+│ WASM memory, 100 MiB, 1 byte per 64 KiB  │ 6.3   │ 0        │ 100      │ 0            │
+│ JS array, 100 MiB of doubles             │ 100.4 │ 100      │ 0        │ 0            │
+└──────────────────────────────────────────┴───────┴──────────┴──────────┴──────────────┘

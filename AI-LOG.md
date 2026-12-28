@@ -30,3 +30,13 @@ Wrong and caught: none in this session (no API in the generated code was missing
 Changed: nothing; kept as generated after review.
 Rejected: nothing.
 By hand: reviewed both adapters and the tests and approved them (Trần Trọng Quân).
+
+## 2026-12-28 — memory check, harness check and official measurement (member 1: Lộc Quân)
+Tool: Claude Code.
+Asked for: tasks 1.1 to 1.3 of `docs/tasks/member-1-harness.md`, run on the member's own laptop.
+Kept: `bench/check-memory.js`, `results/checks/memory-check.txt`, `results/2026-12-28T09-24-16-523Z/` (7 runs x 3 libraries) and the README sections on duration and stability.
+Checked: `applyMs` excludes trace loading and WASM start-up, and `mergeMs` covers only the two exports and two imports (read in `worker.js` and in the libraries' Node entry files). Two `--runs 3` checks: median `applyMs` 1460/1559 ms (Yjs), 23567/23783 ms (Automerge), 827/851 ms (Loro). Their folders were deleted, as the task says. `npm test` 12/12 pass.
+Wrong and caught: the task file (written with an assistant) said to write one byte per 64 KiB WASM page so that the OS commits all 100 MiB. On Windows that raised RSS by only about 6 MiB, because the OS commits 4 KiB pages. Writing one byte every 4 KiB gives about 103 MiB. Both cases are in the saved output. Also, `--summarize` wrote a `summary.json` that was not identical to the original, because it listed the libraries in a different order; `run.js` now uses a fixed order.
+Rejected: the assistant's guess that the noisy Yjs `mergeMs` came from the random order of client ids. A test with both orders showed no difference. The cause is still unknown.
+Changed: TODO(team)
+By hand: TODO(team)

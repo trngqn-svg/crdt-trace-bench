@@ -24,7 +24,8 @@ function libVersion(lib) {
 }
 
 function buildSummary(runs) {
-  const libs = [...new Set(runs.map((r) => r.lib))];
+  // Fixed library order, so --summarize (which reads files alphabetically) writes the same summary.json.
+  const libs = Object.keys(PKG).filter((lib) => runs.some((r) => r.lib === lib));
   const summary = {};
   for (const lib of libs) {
     summary[lib] = {};

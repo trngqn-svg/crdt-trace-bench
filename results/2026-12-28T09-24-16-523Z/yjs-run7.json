@@ -1,0 +1,30 @@
+{
+  "lib": "yjs",
+  "ops": 259778,
+  "applyMs": 1479.3233,
+  "encodeMs": 8.601899999999887,
+  "sizeKB": 303.748046875,
+  "memoryMB": 30.40234375,
+  "mergeMs": 355.2655999999997,
+  "mergeOpsEachSide": 64944,
+  "mergeUpdateKB": {
+    "aToB": 73.638671875,
+    "bToA": 906.169921875
+  },
+  "memoryRaw": {
+    "before": {
+      "rss": 133787648,
+      "heapTotal": 103886848,
+      "heapUsed": 28206664,
+      "external": 2109479,
+      "arrayBuffers": 56839
+    },
+    "after": {
+      "rss": 165666816,
+      "heapTotal": 106770432,
+      "heapUsed": 32253752,
+      "external": 2197192,
+      "arrayBuffers": 56839
+    }
+  }
+}
