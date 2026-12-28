@@ -1,0 +1,30 @@
+{
+  "lib": "automerge",
+  "ops": 259778,
+  "applyMs": 22866.3058,
+  "encodeMs": 27.13669999999911,
+  "sizeKB": 126.2275390625,
+  "memoryMB": 155.26171875,
+  "mergeMs": 5808.712800000001,
+  "mergeOpsEachSide": 64944,
+  "mergeUpdateKB": {
+    "aToB": 7159.265625,
+    "bToA": 8175.5673828125
+  },
+  "memoryRaw": {
+    "before": {
+      "rss": 113475584,
+      "heapTotal": 98566144,
+      "heapUsed": 27508600,
+      "external": 3152100,
+      "arrayBuffers": 20703
+    },
+    "after": {
+      "rss": 276279296,
+      "heapTotal": 166461440,
+      "heapUsed": 28439296,
+      "external": 59874402,
+      "arrayBuffers": 26847
+    }
+  }
+}
