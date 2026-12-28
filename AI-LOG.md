@@ -38,5 +38,5 @@ Kept: `bench/check-memory.js`, `results/checks/memory-check.txt`, `results/2026-
 Checked: `applyMs` excludes trace loading and WASM start-up, and `mergeMs` covers only the two exports and two imports (read in `worker.js` and in the libraries' Node entry files). Two `--runs 3` checks: median `applyMs` 1460/1559 ms (Yjs), 23567/23783 ms (Automerge), 827/851 ms (Loro). Their folders were deleted, as the task says. `npm test` 12/12 pass.
 Wrong and caught: the task file (written with an assistant) said to write one byte per 64 KiB WASM page so that the OS commits all 100 MiB. On Windows that raised RSS by only about 6 MiB, because the OS commits 4 KiB pages. Writing one byte every 4 KiB gives about 103 MiB. Both cases are in the saved output. Also, `--summarize` wrote a `summary.json` that was not identical to the original, because it listed the libraries in a different order; `run.js` now uses a fixed order.
 Rejected: the assistant's guess that the noisy Yjs `mergeMs` came from the random order of client ids. A test with both orders showed no difference. The cause is still unknown.
-Changed: TODO(team)
-By hand: TODO(team)
+Changed: nothing; kept as generated.
+By hand: no code or text. The assistant wrote the script and ran every measurement on my laptop; I reviewed and accepted the results (Lộc Quân).
