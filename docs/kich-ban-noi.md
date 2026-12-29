@@ -38,7 +38,7 @@ Tiếp theo là phần chạy đo thật.
 
 ## Slide 4: One command, and every run leaves a log
 
-**Người nói: thành viên thứ ba (khoảng 60 giây)**
+**Người nói: Lộc (khoảng 60 giây)**
 
 Khi quay: chuyển sang terminal và chạy thật lệnh npm run measure -- --runs 1 (khoảng 45 giây, có thể tua nhanh), rồi mở loro-run1.json. Số của lần chạy này sẽ khác số báo cáo một chút.
 
@@ -52,7 +52,7 @@ File summary.json được tính từ hai mươi mốt file này. Mọi con số
 
 ## Slide 5: Measuring memory: RSS sees WebAssembly
 
-**Người nói: thành viên thứ ba (khoảng 45 giây)**
+**Người nói: Lộc (khoảng 45 giây)**
 
 Đo bộ nhớ có một cái bẫy. Automerge và Loro giữ dữ liệu trong bộ nhớ WebAssembly, mà chỉ số heapUsed quen thuộc của Node không đếm phần đó.
 
