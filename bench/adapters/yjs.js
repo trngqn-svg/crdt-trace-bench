@@ -22,7 +22,7 @@ export function text(doc) {
   return doc.getText('text').toString();
 }
 
-// Full snapshot of the document, history included.
+// Full snapshot of the document. With the default gc, the content of deleted text is not kept.
 export function encode(doc) {
   return Y.encodeStateAsUpdate(doc);
 }

@@ -4,7 +4,7 @@ Repository: https://github.com/trngqn-svg/crdt-trace-bench
 
 Team 23120292-23120337-23120343 · CSC13114, topic C2
 
-**Answer in short.** On our laptop, Loro replayed the trace in 819 ms [796–878] against 1465 ms [1410–1596] for Yjs, about 0.56 times the time. Automerge needed 22994 ms [22653–25047], about 15.7 times the time, but wrote the smallest document (126 KB against 304 KB). For an editor where people type, Yjs is already fast enough, so apply time alone is not a reason to leave it.
+**Answer in short.** On our laptop, Loro replayed the trace in 819 ms [796–878] against 1465 ms [1410–1596] for Yjs, about 0.56 times the time. On a second laptop the ratio was ×0.69. Automerge needed 22994 ms [22653–25047], about 15.7 times the time, but wrote the smallest document (126 KB against 304 KB). The price is the most memory (157 MB) and the slowest offline merge (5.8 s). For an editor where people type, Yjs is already fast enough, so apply time alone is not a reason to leave it.
 
 ## 1. Question
 
@@ -64,7 +64,7 @@ Median [min–max] of n = 7 runs. "×" is the median divided by the Yjs median. 
 | The app replays long edit logs one operation at a time, or needs the full history in the file | **Try Loro.** It took ×0.56 the apply time and ×0.74 the size. Measure merging on your own data first. |
 | Small files with the full history matter most, and edits arrive at typing speed | **Automerge fits.** The price is ×15.7 apply time, ×4.84 memory and ×15.9 merge time. |
 
-**Do not choose Automerge** when users stay offline for a long time and then merge many small edits, or when the server must replay long logs: here a merge took 5.8 s and a full replay 23 s. **Do not choose Loro** only because of its memory or merge numbers; our data does not settle either one against Yjs.
+**Do not choose Automerge** when users stay offline for a long time and then merge tens of thousands of small edits (we tested about 65,000 on each side), or when the server must replay long logs: here a merge took 5.8 s and a full replay 23 s. **Do not choose Loro** only because of its memory or merge numbers; our data does not settle either one against Yjs.
 
 ## 6. Limits of this measurement
 

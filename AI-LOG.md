@@ -44,12 +44,12 @@ By hand: no code or text. The assistant wrote the script and ran every measureme
 ## 2026-12-28 — REPORT.md and its sources (member 3: Minh Quân)
 Tool: Claude Code.
 Asked for: a draft of `REPORT.md` from the official 7-run results, with official sources (tasks 3.1 and 3.2 of `docs/tasks/member-3-report.md`).
-Kept: the whole draft, after I read it (Minh Quân).
+Kept: the whole draft on first reading (Minh Quân).
 Checked: medians, minimums and maximums were recomputed from the 21 raw run files and match the report. The report prints to 3 A4 pages. Versions and dates come from the npm registry and the projects' own pages. The GitHub release page of loro-crdt 1.18.0 could not be opened, so the report cites that version's changelog and npm record instead.
 Wrong and caught: the member 2 task file (written with an assistant) says that Loro's `insert`/`delete` count positions in Unicode units. The official Loro API page and the installed `.d.ts` both say UTF-16 units. We caught it while looking up the sources. It does not affect the results, because the trace is plain ASCII.
-Changed: nothing; kept as generated.
+Changed: on 2026-12-30, after a second look, we added Automerge's memory and merge cost and the second-laptop ratio (×0.69) to the summary, and stated the tested size (about 65,000 edits on each side) in the advice against Automerge. The assistant suggested these edits; I reviewed and approved them (Minh Quân).
 Rejected: nothing.
-By hand: no text. The assistant wrote the report; I read and accepted it (Minh Quân).
+By hand: no text. The assistant wrote the report and the edits; I read and approved them (Minh Quân).
 
 ## 2026-12-28 and 2026-12-29 — slides and talk script (member 3: Minh Quân)
 Tool: Claude Code.
@@ -63,6 +63,7 @@ By hand: the three of us recorded the talk.
 ## 2026-12-30 — self-assessment and turn-in check (member 3: Minh Quân)
 Tool: Claude Code.
 Asked for: the remaining files for the turn-in.
+Wrong and caught: the comment in `bench/adapters/yjs.js`, from the 2026-11-23 scaffold, said that a Yjs snapshot includes the history. By default Yjs drops the content of deleted text (`REPORT.md` S7). The assistant noticed this on 2026-12-28; we approved the corrected comment. No code or number changed.
 Kept: the evidence column and the proposed scores in `SELF_ASSESSMENT_REPORT.md`, for the team to confirm; the first limit in `REPORT.md` §6, which now mentions the re-run on a second laptop.
 Checked: in a fresh clone, `npm ci`, `npm test` (12/12) and `npm run measure -- --runs 1` worked for all three libraries (trial output deleted). `--summarize` gave the same `summary.json` for both result folders. The assistant found the times in the recording from the automatic captions and video frames; it could not hear the sound.
 Changed: TODO(team)
