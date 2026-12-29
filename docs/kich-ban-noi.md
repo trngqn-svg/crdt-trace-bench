@@ -4,7 +4,7 @@ Video tối đa 8 phút, cả 3 thành viên đều phải nói. Tổng khoảng
 
 ## Slide 1: Is it worth replacing Yjs?
 
-**Người nói: Lộc Quân (khoảng 45 giây)**
+**Người nói: Minh Quân (khoảng 45 giây)**
 
 Xin chào thầy cô và các bạn. Nhóm mình trả lời một câu hỏi: nếu đang dùng Yjs mà đổi sang Loro hoặc Automerge, thì thời gian áp dụng các thao tác soạn thảo thay đổi bao nhiêu mili giây, và phải trả giá gì về kích thước file, bộ nhớ và thời gian gộp hai bản sửa offline?
 
@@ -60,11 +60,11 @@ Nhóm kiểm tra bằng cách cố ý cấp phát một trăm mebibyte. Với m�
 
 Nhưng RSS cũng không hoàn hảo, vì nó đếm cả phần Node đang giữ mà không còn dùng. Nếu cộng heapUsed với external thì Yjs và Loro gần bằng nhau. Automerge thì cao nhất theo cả hai cách đo.
 
-Bây giờ Lộc Quân sẽ nói về kết quả chính.
+Bây giờ Minh Quân sẽ nói về kết quả chính.
 
 ## Slide 6: Apply time, compared with Yjs
 
-**Người nói: Lộc Quân (khoảng 40 giây)**
+**Người nói: Minh Quân (khoảng 40 giây)**
 
 Đây là con số chính. Để áp dụng toàn bộ trace, Yjs mất 1465 mili giây, dao động từ 1410 đến 1596. Loro mất 819 mili giây, từ 796 đến 878, tức là khoảng 0,56 lần thời gian của Yjs. Automerge mất gần 23 giây, gấp khoảng 15,7 lần.
 
@@ -74,7 +74,7 @@ Nhưng hãy nhìn theo từng thao tác. Trung bình Yjs chỉ mất khoảng 6 
 
 ## Slide 7: The cost: size, memory, offline merge
 
-**Người nói: Lộc Quân (khoảng 45 giây)**
+**Người nói: Minh Quân (khoảng 45 giây)**
 
 Vậy cái giá là gì?
 
@@ -86,7 +86,7 @@ Về gộp offline, Automerge mất 5,8 giây, chậm hơn rõ ràng. Yjs có tr
 
 ## Slide 8: Recommendation: stay on Yjs for typing
 
-**Người nói: Lộc Quân (khoảng 55 giây)**
+**Người nói: Minh Quân (khoảng 55 giây)**
 
 Khuyến nghị của nhóm: nếu ứng dụng đang chạy trên Yjs và người dùng gõ trực tiếp, hãy ở lại với Yjs.
 

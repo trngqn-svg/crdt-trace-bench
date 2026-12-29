@@ -31,7 +31,7 @@ Changed: nothing; kept as generated after review.
 Rejected: nothing.
 By hand: reviewed both adapters and the tests and approved them (Trần Trọng Quân).
 
-## 2026-12-28 — memory check, harness check and official measurement (member 1: Lộc Quân)
+## 2026-12-28 — memory check, harness check and official measurement (member 1: Minh Quân)
 Tool: Claude Code.
 Asked for: tasks 1.1 to 1.3 of `docs/tasks/member-1-harness.md`, run on the member's own laptop.
 Kept: `bench/check-memory.js`, `results/checks/memory-check.txt`, `results/2026-12-28T09-24-16-523Z/` (7 runs x 3 libraries) and the README sections on duration and stability.
@@ -39,9 +39,9 @@ Checked: `applyMs` excludes trace loading and WASM start-up, and `mergeMs` cover
 Wrong and caught: the task file (written with an assistant) said to write one byte per 64 KiB WASM page so that the OS commits all 100 MiB. On Windows that raised RSS by only about 6 MiB, because the OS commits 4 KiB pages. Writing one byte every 4 KiB gives about 103 MiB. Both cases are in the saved output. Also, `--summarize` wrote a `summary.json` that was not identical to the original, because it listed the libraries in a different order; `run.js` now uses a fixed order.
 Rejected: the assistant's guess that the noisy Yjs `mergeMs` came from the random order of client ids. A test with both orders showed no difference. The cause is still unknown.
 Changed: nothing; kept as generated.
-By hand: no code or text. The assistant wrote the script and ran every measurement on my laptop; I reviewed and accepted the results (Lộc Quân).
+By hand: no code or text. The assistant wrote the script and ran every measurement on my laptop; I reviewed and accepted the results (Minh Quân).
 
-## 2026-12-28 — REPORT.md and its sources (member 3: Lộc Quân)
+## 2026-12-28 — REPORT.md and its sources (member 3: Minh Quân)
 Tool: Claude Code.
 Asked for: a draft of `REPORT.md` from the official 7-run results, with official sources (tasks 3.1 and 3.2 of `docs/tasks/member-3-report.md`).
 Kept: TODO(team), after reading the draft.
