@@ -1,0 +1,30 @@
+{
+  "lib": "loro",
+  "ops": 259778,
+  "applyMs": 921.0676000000001,
+  "encodeMs": 22.81970000000001,
+  "sizeKB": 225.0966796875,
+  "memoryMB": 4.75390625,
+  "mergeMs": 710.2368999999999,
+  "mergeOpsEachSide": 64944,
+  "mergeUpdateKB": {
+    "aToB": 56.2392578125,
+    "bToA": 367.27734375
+  },
+  "memoryRaw": {
+    "before": {
+      "rss": 137486336,
+      "heapTotal": 78516224,
+      "heapUsed": 28002120,
+      "external": 3169325,
+      "arrayBuffers": 18639
+    },
+    "after": {
+      "rss": 142471168,
+      "heapTotal": 78778368,
+      "heapUsed": 28322128,
+      "external": 6134647,
+      "arrayBuffers": 18895
+    }
+  }
+}

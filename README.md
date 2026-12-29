@@ -29,6 +29,23 @@ Expected duration: about **7.5 minutes** for the default 7 runs (measured: 7 min
 
 The reported run is [`results/2026-12-28T09-24-16-523Z/`](results/2026-12-28T09-24-16-523Z/).
 
+### Re-run on a second machine
+
+On 2026-12-29 we ran `npm run measure` again on another laptop: Intel Core i5-1155G7, 15.8 GB RAM, Windows 11, Node 22.17.0, on mains power. All 21 runs passed, in about 6.5 minutes. Raw output: [`results/2026-12-29T16-03-32-819Z/`](results/2026-12-29T16-03-32-819Z/). The numbers in `REPORT.md` still come from the reported run above.
+
+Median [min–max] of 7 runs; "×" is the median divided by the Yjs median of the same run.
+
+| Metric | Yjs (baseline) | Loro | Automerge |
+|---|---|---|---|
+| Apply time (ms) | 1342 [1294–1983] | 921 [861–1032], ×0.69 | 19207 [19045–20774], ×14.3 |
+| Encoded size (KB) | 303.7 [282.4–303.7] | 225.1 [225.1–225.1], ×0.74 | 126.2 [126.2–126.2], ×0.42 |
+| Memory, RSS growth (MB) | 12.5 [12.1–13.0] | 4.5 [4.0–5.0], ×0.36 | 65.9 [64.7–66.2], ×5.27 |
+| Offline merge (ms) | 703 [599–1135] | 729 [574–837], ×1.04 | 6716 [6505–7105], ×9.55 |
+
+- **Same as the reported run:** the order for apply time (Loro, Yjs, Automerge), size and memory, and the median sizes. Yjs and Loro merge times overlap again, so there is still no winner between them.
+- **Different:** the apply-time medians of all three libraries, and the memory medians of Yjs and Automerge, fall outside the reported ranges (the merge medians and Loro memory stay inside). Some ratios moved (Loro apply ×0.56 → ×0.69, Automerge merge ×15.9 → ×9.55). RSS growth for Yjs and Automerge is less than half of the reported run. The CPU, RAM and Node version all differ, so we cannot say which one causes this.
+- **Yjs size:** two of the seven runs gave 282.4 KB. Yjs picks a random client id per document, and ids below 2^28 are encoded in one byte less each time they appear.
+
 ### How stable the numbers are
 
 Two consecutive `--runs 3` checks on that laptop gave median `applyMs` values 6.8% (Yjs), 0.9% (Automerge) and 2.9% (Loro) apart, below our 15% limit.
