@@ -64,7 +64,7 @@ By hand: the three of us recorded the talk.
 Tool: Claude Code.
 Asked for: the remaining files for the turn-in.
 Wrong and caught: the comment in `bench/adapters/yjs.js`, from the 2026-11-23 scaffold, said that a Yjs snapshot includes the history. By default Yjs drops the content of deleted text (`REPORT.md` S7). The assistant noticed this on 2026-12-28; we approved the corrected comment. No code or number changed.
-Kept: the evidence column and the proposed scores in `SELF_ASSESSMENT_REPORT.md`, for the team to confirm; the first limit in `REPORT.md` §6, which now mentions the re-run on a second laptop.
+Kept: the evidence column in `SELF_ASSESSMENT_REPORT.md`; the first limit in `REPORT.md` §6, which now mentions the re-run on a second laptop.
 Checked: in a fresh clone, `npm ci`, `npm test` (12/12) and `npm run measure -- --runs 1` worked for all three libraries (trial output deleted). `--summarize` gave the same `summary.json` for both result folders. The assistant found the times in the recording from the automatic captions and video frames; it could not hear the sound.
-Changed: TODO(team)
-Rejected: TODO(team)
+Changed: the scores. The assistant first proposed a total of 89 and then offered 93 as an alternative; we chose 93 (15, 27, 19, 14, 10, 8).
+Rejected: the first proposal of 89.
