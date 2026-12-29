@@ -44,12 +44,12 @@ By hand: no code or text. The assistant wrote the script and ran every measureme
 ## 2026-12-28 — REPORT.md and its sources (member 3: Minh Quân)
 Tool: Claude Code.
 Asked for: a draft of `REPORT.md` from the official 7-run results, with official sources (tasks 3.1 and 3.2 of `docs/tasks/member-3-report.md`).
-Kept: TODO(team), after reading the draft.
+Kept: the whole draft, after I read it (Minh Quân).
 Checked: medians, minimums and maximums were recomputed from the 21 raw run files and match the report. The report prints to 3 A4 pages. Versions and dates come from the npm registry and the projects' own pages. The GitHub release page of loro-crdt 1.18.0 could not be opened, so the report cites that version's changelog and npm record instead.
 Wrong and caught: the member 2 task file (written with an assistant) says that Loro's `insert`/`delete` count positions in Unicode units. The official Loro API page and the installed `.d.ts` both say UTF-16 units. We caught it while looking up the sources. It does not affect the results, because the trace is plain ASCII.
-Changed: TODO(team)
-Rejected: TODO(team)
-By hand: TODO(team)
+Changed: nothing; kept as generated.
+Rejected: nothing.
+By hand: no text. The assistant wrote the report; I read and accepted it (Minh Quân).
 
 ## 2026-12-28 and 2026-12-29 — slides and talk script (member 3: Minh Quân)
 Tool: Claude Code.
