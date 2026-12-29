@@ -50,3 +50,20 @@ Wrong and caught: the member 2 task file (written with an assistant) says that L
 Changed: TODO(team)
 Rejected: TODO(team)
 By hand: TODO(team)
+
+## 2026-12-28 and 2026-12-29 — slides and talk script (member 3: Minh Quân)
+Tool: Claude Code.
+Asked for: `slides.pdf` and a talk script (`docs/kich-ban-noi.md`) from the official results and `REPORT.md` (task 3.3 of `docs/tasks/member-3-report.md`).
+Kept: the slide design, the numbers and the split of speakers.
+Checked: the numbers on the slides against `summary.json`. The CAT / BIG CATS example on slide 2 was run through all three adapters, and both replicas ended with the same text.
+Changed: the first version had 8 slides and assumed that listeners already knew CRDTs. We asked for slides 2 and 3 (what a CRDT is, what the three libraries are). We also corrected the members' names in the script.
+Rejected: the script suggested running `npm run measure -- --runs 1` live in the video. The recording opens the results folder and `loro-run1.json` instead.
+By hand: the three of us recorded the talk.
+
+## 2026-12-30 — self-assessment and turn-in check (member 3: Minh Quân)
+Tool: Claude Code.
+Asked for: the remaining files for the turn-in.
+Kept: the evidence column and the proposed scores in `SELF_ASSESSMENT_REPORT.md`, for the team to confirm; the first limit in `REPORT.md` §6, which now mentions the re-run on a second laptop.
+Checked: in a fresh clone, `npm ci`, `npm test` (12/12) and `npm run measure -- --runs 1` worked for all three libraries (trial output deleted). `--summarize` gave the same `summary.json` for both result folders. The assistant found the times in the recording from the automatic captions and video frames; it could not hear the sound.
+Changed: TODO(team)
+Rejected: TODO(team)

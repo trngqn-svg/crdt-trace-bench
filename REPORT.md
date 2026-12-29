@@ -68,7 +68,7 @@ Median [min–max] of n = 7 runs. "×" is the median divided by the Yjs median. 
 
 ## 6. Limits of this measurement
 
-- **One machine.** Other hardware will give other milliseconds. Compare the ratios first; those may also shift.
+- **The table comes from one machine.** A re-run on a second laptop kept the order for apply time, size and memory, but the ratios moved: Loro's apply time went from ×0.56 to ×0.69, Automerge's merge from ×15.9 to ×9.55 ([README](README.md#re-run-on-a-second-machine), `results/2026-12-29T16-03-32-819Z/`).
 - **Node.js, not a browser.** Browsers use other engines and memory limits, so time and memory could change. The run used Node.js 24.9.0, while `.nvmrc` names 22.
 - **RSS is approximate.** About 65 MB of Automerge's 157 MB is JavaScript heap that Node.js kept reserved; its `heapUsed` grew by only 0.9 MB. We checked that RSS does count WebAssembly memory, which `heapUsed` misses (`results/checks/memory-check.txt`).
 - **One trace, one sequence of edits, plain ASCII.** Rich text, emoji, pasted blocks or several people editing at once could change every metric.
